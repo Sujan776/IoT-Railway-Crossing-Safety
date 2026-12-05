@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "author": "sri sujan V.M.",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -124.8,
+      "left": -158.36,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -94.5,
+      "left": 15.1,
+      "attrs": {
+        "distance": "400"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -175.6,
+      "left": -400.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 92.4,
+      "left": 13.4,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 92.4,
+      "left": 147.8,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 12,
+      "left": -391.8,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 207.8,
+      "left": -220.8,
+      "attrs": {
+        "color": "green",
+        "xray": "1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 158.4,
+      "left": -0.55,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 158.4,
+      "left": 133.85,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 207.8,
+      "left": -115.2,
+      "attrs": {
+        "color": "green",
+        "xray": "1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "esp:32",
+      "green",
+      [
+        "h38.4",
+        "v-259.2"
+      ]
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.1",
+      "green",
+      [
+        "h19.2",
+        "v-211"
+      ]
+    ],
+    [
+      "btn2:1.l",
+      "esp:33",
+      "green",
+      [
+        "h-19.2",
+        "v-105.6",
+        "h-38.4",
+        "v-144"
+      ]
+    ],
+    [
+      "btn2:2.l",
+      "esp:GND.1",
+      "green",
+      [
+        "h-19.2",
+        "v29",
+        "h-96",
+        "v-240"
+      ]
+    ],
+    [
+      "ultrasonic1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v28.8",
+        "h-105.6",
+        "v67.2",
+        "h-144",
+        "v-19.2"
+      ]
+    ],
+    [
+      "ultrasonic1:TRIG",
+      "esp:22",
+      "green",
+      [
+        "v48",
+        "h-106",
+        "v-124.8"
+      ]
+    ],
+    [
+      "ultrasonic1:ECHO",
+      "esp:23",
+      "green",
+      [
+        "v57.6",
+        "h-135.2",
+        "v-144"
+      ]
+    ],
+    [
+      "ultrasonic1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v86.4",
+        "h-106.8",
+        "v-182.4",
+        "h-9.6"
+      ]
+    ],
+    [
+      "servo1:PWM",
+      "esp:18",
+      "green",
+      [
+        "h38.4",
+        "v-19.4",
+        "h163.2",
+        "v124.8"
+      ]
+    ],
+    [
+      "servo1:V+",
+      "esp:5V",
+      "red",
+      [
+        "h38.4",
+        "v201.5"
+      ]
+    ],
+    [
+      "servo1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h28.8",
+        "v124.8",
+        "h28.8",
+        "v9.6"
+      ]
+    ],
+    [
+      "esp:26",
+      "r2:2",
+      "green",
+      [
+        "h-115.05",
+        "v153.6",
+        "h240",
+        "v105.6",
+        "h192",
+        "v-19.2"
+      ]
+    ],
+    [
+      "led2:A",
+      "esp:GND.2",
+      "green",
+      [
+        "v19.2",
+        "h28.8",
+        "v-76.8",
+        "h-211.2",
+        "v-182.4"
+      ]
+    ],
+    [
+      "esp:27",
+      "r1:2",
+      "green",
+      [
+        "h-143.85",
+        "v163.2",
+        "h297.6",
+        "v48",
+        "h28.8"
+      ]
+    ],
+    [
+      "led1:A",
+      "esp:GND.3",
+      "green",
+      [
+        "v-115.2",
+        "h-67.2",
+        "v-57.6",
+        "h-9.6"
+      ]
+    ],
+    [
+      "esp:25",
+      "bz1:2",
+      "green",
+      [
+        "v0",
+        "h-163.05",
+        "v144",
+        "h-38.4"
+      ]
+    ],
+    [
+      "bz1:1",
+      "esp:GND.1",
+      "green",
+      [
+        "v28.8",
+        "h-38.4",
+        "v-144",
+        "h67.2",
+        "v28.8",
+        "h96",
+        "v9.6"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
